@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>El Caso del "Que" Sospechoso — PIA vs PIS</title>
+<style>
+:root{
+  --bg:#071020; --card:#0b1220; --accent:#ffd166; --muted:#9aa6b2;
+}
+html,body{height:100%;margin:0;font-family:"Inter","Comic Sans MS",system-ui,sans-serif;background:linear-gradient(180deg,#03060b 0%,var(--bg) 60%);color:#e6eef6;}
+.wrap{max-width:980px;margin:20px auto;padding:18px;}
+.header{display:flex;gap:14px;align-items:center;}
+.badge{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#06121a,#0c2030);display:flex;align-items:center;justify-content:center;font-size:34px;border:2px solid rgba(255,209,102,0.06);box-shadow:0 8px 30px rgba(2,6,12,0.7);}
+.title{margin:0;}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13px;}
+.card{margin-top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,0.7);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03);}
+.tape{position:absolute;left:18px;top:18px;padding:6px 10px;border-radius:6px;background:linear-gradient(90deg,#ffd166,#f9a826);color:#2b2b2b;font-weight:800;letter-spacing:1px;transform:rotate(-8deg);}
+.case-header{display:flex;align-items:center;gap:18px;}
+.case-title{flex:1;text-align:left;}
+.ui{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:12px;}
+.left{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));}
+.right{padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.02);}
+.question{font-size:18px;margin:8px 0 14px;}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;}
+.btn{background:linear-gradient(180deg,#0d2a3a,#06202b);border:2px solid rgba(255,209,102,0.06);color:var(--accent);padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700;box-shadow:0 6px 18px rgba(2,6,12,0.5);transition:transform .12s ease;}
+.btn:hover{transform:translateY(-4px);}
+.police{background:linear-gradient(90deg,#f6d68a,#ffd166);color:#1b1b1b;border-radius:6px;padding:10px 14px;font-weight:800;}
+.result{margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-left:4px solid var(--accent);color:#fff;}
+.example{font-size:14px;color:var(--muted);margin-top:8px;}
+.screenOverlay{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,240,200,0.06) 0px, rgba(255,240,200,0.02) 70px, rgba(0,0,0,0.6) 160px);transition:background .06s linear;mix-blend-mode:overlay;}
+.skyline {position:absolute;left:0;right:0;bottom:0;height:140px;pointer-events:none;background-image:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,0.35)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140'><rect width="1200" height="140' + ' fill="%23060b12"/><g fill="%23161e28"><rect x="10" y="30" width="60" height="110"/><rect x="90" y="46" width="44" height="94"/><rect x="150" y="10" width="120" height="130"/><rect x="280" y="70" width="40" height="70"/><rect x="340" y="22" width="80" height="118"/><rect x="440" y="60" width="60" height="80"/><rect x="520" y="10" width="160" height="130"/><rect x="700" y="42" width="44" height="98"/><rect x="760" y="20" width="90" height="120"/><rect x="880" y="38" width="60" height="102"/><rect x="960" y="0" width="120" height="140"/><rect x="1100" y="58" width="44" height="82"/></g></svg>');background-repeat:repeat-x;background-size:cover;opacity:0.45;}
+.footer{margin-top:12px;text-align:center;color:var(--muted);font-size:13px;}
+@media (max-width:900px){.ui{grid-template-columns:1fr;} .right{order:-1}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div class="badge">🕵️</div>
+      <div>
+        <h1 class="title">El Caso del "Que" Sospechoso</h1>
+        <div class="sub">Detectá si el <strong>que</strong> es PIA (Proposición Incluida Adjetiva) o PIS (Proposición Incluida Sustantiva).</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tape">EXPEDIENTE · QUE</div>
+
+      <div class="case-header">
+        <div class="case-title">
+          <h2>El caso del pronombre "que"</h2>
+          <p style="color:var(--muted);margin:6px 0 0">Basado en tus apuntes: diferenciamos PIA (antes PSA) y PIS (antes PSS).</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px;color:var(--muted)">Versión: Noir · Offline</div>
+        </div>
+      </div>
+
+      <div class="ui">
+        <div class="left">
+          <div id="caseArea">
+            <div style="margin-top:12px;">
+              <div id="sentence" class="question">Presioná <button class="btn police" id="startBtn">Abrir expediente</button> para comenzar.</div>
+              <div id="controls" class="buttons" style="margin-top:6px"></div>
+              <div id="result" class="result" style="display:none"></div>
+              <div id="hint" class="example" style="display:none"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="right">
+          <div class="file">
+            <div style="padding:12px;border-radius:10px;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)">
+              <strong>Fichas rápidas</strong>
+              <div style="color:var(--muted);font-size:14px;margin-top:8px;line-height:1.5">
+                <div>• <strong>PIA</strong> (antes PSA): tiene <em>antecedente</em> y el nexo cumple <em>función</em> dentro de la proposición (subordinada adjetiva).</div>
+                <div>• <strong>PIS</strong> (antes PSS): no tiene antecedente; el nexo marca subordinación y la proposición actúa como <em>sustantivo</em>.</div>
+                <div style="margin-top:8px">Pruebas prácticas: reemplazar por <em>"el cual"</em> (PIA sí, PIS no); tachar el nexo al bajar la proposición (PIS).</div>
+              </div>
+            </div>
+            <div style="height:12px"></div>
+            <div style="padding:12px;border-radius:10px;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)">
+              <strong>Ejemplos</strong>
+              <div style="color:var(--muted);font-size:14px;margin-top:8px;line-height:1.5">
+                <div>• <em>La chica <strong>que</strong> pasó recién</em> → PIA (relativo con antecedente).</div>
+                <div>• <em>Sé <strong>que</strong> vendrás</em> → PIS (no tiene antecedente; funciona como OD).</div>
+                <div>• <em>Lo <strong>que</strong> dijiste es importante</em> → PIS (sustantiva).</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="skyline"></div>
+      <div class="footer">Si el audio no suena, tocá la pantalla para habilitarlo. Para ZIP: presioná "Descargar ZIP" abajo.</div>
+    </div>
+
+    <div style="text-align:center;margin-top:12px">
+      <button id="downloadZipBtn" class="btn" style="background:transparent;border:1px dashed rgba(255,255,255,0.06);color:var(--muted)">📦 Descargar ZIP</button>
+    </div>
+  </div>
+
+  <div class="screenOverlay" id="screenOverlay"></div>
+
+<script>
+/* Datos (basados en tus PDFs) */
+const cases = [
+  {sent: 'La chica que pasó recién es mi hermana.', meta: 'PIA', hint: 'Antecedente: "La chica".'},
+  {sent: 'Sé que vendrás mañana.', meta: 'PIS', hint: 'Introduce una proposición que funciona como OD.'},
+  {sent: 'El libro que compré está en la mesa.', meta: 'PIA', hint: 'Antecedente: "El libro".'},
+  {sent: 'Me dijo que no viniera.', meta: 'PIS', hint: 'Nexo subordinante que introduce OD.'},
+  {sent: 'Los alumnos que estudiaron aprobaron.', meta: 'PIA', hint: 'Especifica quiénes aprobaron.'},
+  {sent: 'No sé si vendrá, pero sé que llega tarde.', meta: 'PIS', hint: 'PIS como OD.'},
+  {sent: 'Lo que dijiste es importante.', meta: 'PIS', hint: 'Funciona como sujeto (PIS).'},
+  {sent: 'El que llegó primero ganó.', meta: 'PIA', hint: 'PIA con antecedente implícito ("el").'}
+];
+
+let idx = 0;
+const sentenceEl = document.getElementById('sentence');
+const controlsEl = document.getElementById('controls');
+const resultEl = document.getElementById('result');
+const hintEl = document.getElementById('hint');
+const screenOverlay = document.getElementById('screenOverlay');
+
+/* WebAudio (sonidos sintetizados) */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, time=0.12, type='sine', gain=0.06){
+  const t = audioCtx.currentTime;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(gain, t+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+time);
+  o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+time+0.02);
+}
+function clickSound(){ playTone(1000,0.12,'square',0.08); }
+function winSound(){ playTone(880,0.28,'sine',0.12); playTone(660,0.28,'triangle',0.08); }
+function folderOpen(){ playTone(540,0.12,'sine',0.06); setTimeout(()=> playTone(720,0.12,'sine',0.06),110); setTimeout(()=> playTone(960,0.16,'sine',0.06),220); }
+function teletype(){ const freqs=[700,600,760,680,720]; freqs.forEach((f,i)=> setTimeout(()=> playTone(f,0.06,'square',0.04), i*70)); }
+function cameraShutter(){ playTone(1200,0.06,'square',0.08); setTimeout(()=> playTone(1600,0.06,'sine',0.06),60); }
+
+/* Lógica del juego */
+function showCase(i){
+  const c = cases[i];
+  sentenceEl.innerHTML = c.sent.replace(/(que|qué)/ig, '<mark style="background:rgba(255,209,102,0.18);padding:2px;border-radius:4px;">$&</mark>');
+  controlsEl.innerHTML = '';
+  resultEl.style.display = 'none';
+  hintEl.style.display = 'none';
+
+  // Pregunta 1: antecedente
+  const yes = document.createElement('button'); yes.className='btn police'; yes.textContent='¿Tiene antecedente? (sí)';
+  yes.onclick = ()=> { clickSound(); conclude('PIA','Tiene antecedente. El nexo relacionante cumple función dentro de la proposición.'); };
+  const no = document.createElement('button'); no.className='btn'; no.textContent='¿Tiene antecedente? (no)';
+  no.onclick = ()=> { clickSound(); question2(); };
+  controlsEl.appendChild(yes); controlsEl.appendChild(no);
+
+  const hintBtn = document.createElement('button'); hintBtn.className='btn'; hintBtn.textContent='Mostrar pista';
+  hintBtn.onclick = ()=> { clickSound(); hintEl.textContent = c.hint; hintEl.style.display='block'; teletype(); };
+  controlsEl.appendChild(hintBtn);
+
+  spotlightPulse();
+  folderOpen();
+}
+
+function question2(){
+  controlsEl.innerHTML='';
+  const s = document.createElement('button'); s.className='btn police'; s.textContent='¿La proposición funciona como sustantivo (suj/OD)? (sí)';
+  s.onclick = ()=> { clickSound(); conclude('PIS','La proposición actúa como sustantivo (suj/OD) → PIS.'); };
+  const n = document.createElement('button'); n.className='btn'; n.textContent='¿La proposición funciona como sustantivo? (no)';
+  n.onclick = ()=> { clickSound(); conclude('PIA','No funciona como sustantivo y el nexo cumple función → PIA.'); };
+  controlsEl.appendChild(s); controlsEl.appendChild(n);
+  const back = document.createElement('button'); back.className='btn'; back.textContent='← Volver';
+  back.onclick = ()=> { clickSound(); showCase(idx); };
+  controlsEl.appendChild(back);
+
+  teletype();
+}
+
+function conclude(type, reason){
+  resultEl.style.display = 'block';
+  resultEl.innerHTML = '<strong>Diagnóstico:</strong> <span style="color:' + (type==='PIA'?'#6ec6ff':'#ffd166') + ';font-weight:800">' + type + '</span><div style="margin-top:8px;color:var(--muted)">' + reason + '</div>';
+  const explanation = type==='PIA' ? 'PIA (Proposición Incluida Adjetiva): tiene antecedente y el nexo cumple función dentro de la subordinada.' : 'PIS (Proposición Incluida Sustantiva): no tiene antecedente; el nexo marca subordinación y la proposición actúa como sustantivo.';
+  const ex = document.createElement('div'); ex.className='example'; ex.textContent = explanation; resultEl.appendChild(ex);
+  winSound();
+  controlsEl.innerHTML='';
+  const next = document.createElement('button'); next.className='btn police'; next.textContent='Siguiente caso';
+  next.onclick = ()=> { clickSound(); idx = (idx+1) % cases.length; showCase(idx); };
+  const repeat = document.createElement('button'); repeat.className='btn'; repeat.textContent='Repetir análisis';
+  repeat.onclick = ()=> { clickSound(); showCase(idx); };
+  controlsEl.appendChild(next); controlsEl.appendChild(repeat);
+  cameraShutter();
+  spotlightPulse();
+}
+
+/* spotlight/overlay */
+function spotlightPulse(){ const el = screenOverlay; el.style.transition='none'; el.style.setProperty('--mx', Math.random()*80 + '%'); el.style.setProperty('--my', Math.random()*60 + '%'); setTimeout(()=> el.style.transition='background 0.6s ease',10); }
+
+document.getElementById('startBtn').addEventListener('click', ()=>{ if(audioCtx.state==='suspended') audioCtx.resume(); idx=0; showCase(idx); clickSound(); setTimeout(()=> folderOpen(),120); });
+
+document.addEventListener('mousemove',(e)=>{ const x=(e.clientX/window.innerWidth)*100 + '%'; const y=(e.clientY/window.innerHeight)*100 + '%'; screenOverlay.style.setProperty('--mx', x); screenOverlay.style.setProperty('--my', y); });
+
+document.getElementById('downloadZipBtn').addEventListener('click', ()=>{ alert('Decime "sí, ZIP" y te genero el ZIP listo para GitHub Pages.'); });
+
+// Init
+sentenceEl = document.getElementById('sentence'); sentenceEl.textContent = 'Presioná "Abrir expediente" para comenzar.';
+</script>
+</body>
+</html>
